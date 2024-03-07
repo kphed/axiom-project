@@ -1,5 +1,10 @@
 # axiom-project-backend
 
+## Versions
+
+Node.js v18.19.0
+npm 10.2.3
+
 ## Setup
 
 The steps below assume that you have Node.js and Typescript installed on your machine.

@@ -11,7 +11,7 @@ import restify from 'restify';
 import routes from './routes';
 
 const app = restify.createServer({});
-const PORT: string | number = process.env.PORT || 3001;
+const PORT: string | number = process.env.PORT || 3000;
 
 app.listen(
   PORT,
