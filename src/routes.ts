@@ -1,5 +1,6 @@
 import errs from 'restify-errors';
 import { publicClient } from './viem';
+import { COMPOUND_TOKENS, MAINNET_BLOCKS_PER_DAY } from './constants';
 
 export default (app: any) => {
   app.get('/compound/balances/:account', async (req: any, res: any) => {
@@ -8,11 +9,29 @@ export default (app: any) => {
     if (!account || account.length !== 42)
       return res.send(new errs.BadRequestError('Invalid account'));
 
-    const TOKENS = [
-      // cUSDCv3.
-      '0xc3d688b66703497daa19211eedff47f25384cdc3',
-      // cWETHv3.
-      '0xa17581a9e3356d9a858b789d68b4d866e593ae94',
-    ];
+    const currentBlockNumber = await publicClient.getBlockNumber();
+
+    // 7 day's worth of blocks which we'll query the user balance over.
+    const balanceQueryBlocks = [...new Array(7)].map((_, index) => {
+      return currentBlockNumber - MAINNET_BLOCKS_PER_DAY * BigInt(index);
+    });
+
+    // Create an object where the keys are the token addresses, and
+    // values are a list of user token balances over the past 7 days.
+    const balances: {
+      [key: string]: BigInt[];
+    } = COMPOUND_TOKENS.reduce(
+      (acc, val) => ({
+        ...acc,
+        [val]: [],
+      }),
+      {}
+    );
+
+    for (let i = 0; i < COMPOUND_TOKENS.length; ++i) {
+      for (let j = 0; j < balanceQueryBlocks.length; ++j) {
+        balances[COMPOUND_TOKENS[i]].push();
+      }
+    }
   });
 };
