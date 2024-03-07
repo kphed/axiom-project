@@ -1,3 +1,8 @@
+// Enable JSON.stringify to be used on objects with BigInt types.
+BigInt.prototype['toJSON'] = function () {
+  return this.toString();
+};
+
 import * as dotenv from 'dotenv';
 
 dotenv.config();

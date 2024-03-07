@@ -1,4 +1,4 @@
-export const COMPOUND_TOKENS = [
+export const COMPOUND_TOKENS: `0x${string}`[] = [
   // cUSDCv3.
   '0xc3d688b66703497daa19211eedff47f25384cdc3',
   // cWETHv3.
