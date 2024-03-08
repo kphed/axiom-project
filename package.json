@@ -24,6 +24,7 @@
     "dependencies": {
         "bluebird": "^3.7.2",
         "dotenv": "^16.3.1",
+        "node-fetch": "^3.3.2",
         "restify": "^11.1.0",
         "restify-errors": "^8.0.2",
         "viem": "^2.7.20"
