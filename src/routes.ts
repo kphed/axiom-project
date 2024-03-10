@@ -63,11 +63,7 @@ export default (app: any) => {
       res.send(new errs.BadRequestError('Invalid account'));
     } else {
       try {
-        const balances: {
-          [key: `0x${string}`]: BigInt[];
-        } = await getBalances(account, COMPOUND_TOKENS);
-
-        res.json(balances);
+        res.json(await getBalances(account, COMPOUND_TOKENS));
       } catch (err) {
         res.send(new errs.BadRequestError(err));
       }
@@ -81,11 +77,7 @@ export default (app: any) => {
       res.send(new errs.BadRequestError('Invalid account'));
     } else {
       try {
-        const balances: {
-          [key: `0x${string}`]: BigInt[];
-        } = await getBalances(account, AAVE_TOKENS);
-
-        res.json(balances);
+        res.json(await getBalances(account, AAVE_TOKENS));
       } catch (err) {
         res.send(new errs.BadRequestError(err));
       }
