@@ -1,6 +1,10 @@
 import errs from 'restify-errors';
 import { publicClient } from './viem';
-import { COMPOUND_TOKENS, AAVE_TOKENS, MAINNET_BLOCKS_PER_DAY } from './constants';
+import {
+  COMPOUND_TOKENS,
+  AAVE_TOKENS,
+  MAINNET_BLOCKS_PER_DAY,
+} from './constants';
 import compound from './contracts/abi/compound.json';
 import aave from './contracts/abi/aave.json';
 
@@ -51,6 +55,7 @@ export default (app: any) => {
       }
     }
   });
+
   app.get('/aave/balances/:account', async (req: any, res: any) => {
     const { account } = req.params;
 
