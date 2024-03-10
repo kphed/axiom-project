@@ -8,11 +8,14 @@ import {
 import compound from './contracts/abi/compound.json';
 import aave from './contracts/abi/aave.json';
 
+const isValidAccount = (account: `0x${string}`) =>
+  account && account.length === 42;
+
 export default (app: any) => {
   app.get('/compound/balances/:account', async (req: any, res: any) => {
     const { account } = req.params;
 
-    if (!account || account.length !== 42) {
+    if (!isValidAccount(account)) {
       res.send(new errs.BadRequestError('Invalid account'));
     } else {
       try {
@@ -59,7 +62,7 @@ export default (app: any) => {
   app.get('/aave/balances/:account', async (req: any, res: any) => {
     const { account } = req.params;
 
-    if (!account || account.length !== 42) {
+    if (!isValidAccount(account)) {
       res.send(new errs.BadRequestError('Invalid account'));
     } else {
       try {
