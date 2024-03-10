@@ -4,8 +4,8 @@ import {
   COMPOUND_TOKENS,
   AAVE_TOKENS,
   MAINNET_BLOCKS_PER_DAY,
+  BALANCE_OF_ABI,
 } from './constants';
-import compound from './contracts/abi/compound.json';
 
 /// Checks whether the given account is a valid Ethereum address.
 const isValidAccount = (account: `0x${string}`) =>
@@ -42,7 +42,7 @@ const getBalances = async (account: `0x${string}`, tokens: `0x${string}`[]) => {
     for (let j = 0; j < balanceQueryBlocks.length; ++j) {
       const balance: any = await publicClient.readContract({
         address: tokens[i],
-        abi: compound,
+        abi: BALANCE_OF_ABI,
         functionName: 'balanceOf',
         blockNumber: balanceQueryBlocks[j],
         args: [account],
