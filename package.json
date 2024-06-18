@@ -27,6 +27,6 @@
         "node-fetch": "^3.3.2",
         "restify": "^11.1.0",
         "restify-errors": "^8.0.2",
-        "viem": "^2.7.20"
+        "viem": "^2.15.1"
     }
 }
